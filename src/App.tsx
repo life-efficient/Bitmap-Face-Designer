@@ -2,7 +2,7 @@ import React, { useMemo, useState } from "react";
 
 // Parametric Bitmap Face Designer — minimalist, TE-inspired
 // Single-file React + Tailwind. No external UI libs. Default export renders the full app.
-// Controls: eye style (circle/square), eye spacing, eye Y, mouth Y, eye width, eye height, mouth size.
+// Controls: eye style (circle/square), eye spacing, eye Y, mouth Y, eye width, eye height, eye corner radius (square only), mouth size.
 
 export default function FaceDesigner() {
   // Canvas logical resolution (bitmap space)
@@ -16,6 +16,7 @@ export default function FaceDesigner() {
   const [mouthY, setMouthY] = useState<number>(46);
   const [eyeWidth, setEyeWidth] = useState<number>(16); // full width in px
   const [eyeHeight, setEyeHeight] = useState<number>(16); // full height in px
+  const [eyeRadius, setEyeRadius] = useState<number>(1); // corner radius for square eyes
   const [mouthSize, setMouthSize] = useState<number>(56); // mouth width in px (height is derived)
 
   // Derived positions
@@ -28,6 +29,7 @@ export default function FaceDesigner() {
 
   const safeEyeWidth = clamp(eyeWidth, 4, 32);
   const safeEyeHeight = clamp(eyeHeight, 4, 32);
+  const safeEyeRadius = clamp(eyeRadius, 0, Math.floor(Math.min(safeEyeWidth, safeEyeHeight) / 2));
   const safeEyeY = clamp(eyeY, safeEyeHeight / 2, H / 2);
   const safeMouthY = clamp(mouthY, Math.ceil(H / 2), H - 4);
   const safeMouthW = clamp(mouthSize, 8, W - 8);
@@ -40,6 +42,7 @@ export default function FaceDesigner() {
     setMouthY(46);
     setEyeWidth(16);
     setEyeHeight(16);
+    setEyeRadius(1);
     setMouthSize(56);
   };
 
@@ -58,6 +61,9 @@ export default function FaceDesigner() {
     setEyeStyle(style);
     setEyeWidth(randEyeW);
     setEyeHeight(randEyeH);
+    if (style === "square") {
+      setEyeRadius(randInt(0, Math.floor(Math.min(randEyeW, randEyeH) / 2)));
+    }
     setEyeSpacing(randSpacing);
     setEyeY(randEyeY);
     setMouthY(randMouthY);
@@ -133,7 +139,7 @@ export default function FaceDesigner() {
                       y={safeEyeY - safeEyeHeight / 2}
                       width={safeEyeWidth}
                       height={safeEyeHeight}
-                      rx={1}
+                      rx={safeEyeRadius}
                       fill="#eaeaea"
                     />
                     <rect
@@ -141,7 +147,7 @@ export default function FaceDesigner() {
                       y={safeEyeY - safeEyeHeight / 2}
                       width={safeEyeWidth}
                       height={safeEyeHeight}
-                      rx={1}
+                      rx={safeEyeRadius}
                       fill="#eaeaea"
                     />
                   </>
@@ -208,6 +214,17 @@ export default function FaceDesigner() {
             <LabeledSlider id="mouthY" label="Mouth Y" min={Math.ceil(H / 2)} max={H - 4} step={1} value={mouthY} onChange={setMouthY} />
             <LabeledSlider id="eyeWidth" label="Eye Width" min={4} max={32} step={1} value={eyeWidth} onChange={setEyeWidth} />
             <LabeledSlider id="eyeHeight" label="Eye Height" min={4} max={32} step={1} value={eyeHeight} onChange={setEyeHeight} />
+            {eyeStyle === "square" && (
+              <LabeledSlider
+                id="eyeRadius"
+                label="Eye Radius"
+                min={0}
+                max={Math.floor(Math.min(safeEyeWidth, safeEyeHeight) / 2)}
+                step={1}
+                value={eyeRadius}
+                onChange={setEyeRadius}
+              />
+            )}
             <LabeledSlider id="mouthSize" label="Mouth Size" min={8} max={W - 8} step={1} value={mouthSize} onChange={setMouthSize} />
           </div>
 
