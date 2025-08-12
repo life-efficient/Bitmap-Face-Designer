@@ -174,7 +174,7 @@ export default function FaceDesigner() {
     <div className="min-h-screen w-full bg-neutral-950 text-neutral-200 antialiased selection:bg-white/10">
       {/* Header */}
       <header className="sticky top-0 z-10 border-b border-white/10 bg-neutral-950/80 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
+        <div className="flex w-full items-center justify-between px-2 py-4 md:px-4">
           <div className="flex items-center gap-3">
             <div className="h-3 w-3 rounded-full bg-white/80 shadow-[0_0_12px_2px_rgba(255,255,255,0.3)]" />
             <h1 className="font-mono text-sm tracking-[0.25em] uppercase text-white/80">Bitmap Face Designer</h1>
@@ -216,7 +216,7 @@ export default function FaceDesigner() {
         </div>
       </header>
 
-      <main className="mx-auto grid max-w-6xl grid-cols-1 gap-6 p-4 md:grid-cols-[1.2fr_1fr_1fr]">
+      <main className="grid w-full max-w-none grid-cols-1 gap-6 px-2 py-4 md:grid-cols-[1.2fr_1fr_1fr] md:px-4">
         {/* Preview Panel */}
         <section className="rounded-3xl border border-white/10 bg-black p-4 md:p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.04)]">
           <div className="mb-3 flex items-center justify-between">
@@ -224,7 +224,7 @@ export default function FaceDesigner() {
             <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/30">{W}×{H}</span>
           </div>
 
-          <div className="relative mx-auto w-full max-w-[900px] overflow-hidden rounded-2xl border border-white/10 bg-neutral-950 shadow-2xl">
+          <div className="relative w-full overflow-hidden rounded-2xl border border-white/10 bg-neutral-950 shadow-2xl">
             {/* Scaled canvas frame */}
             <div className="aspect-[2/1] w-full bg-neutral-950">
               <svg
@@ -337,11 +337,7 @@ export default function FaceDesigner() {
             <LabeledSlider id="mouthSize" label="Mouth Size" min={8} max={W - 8} step={1} value={mouthSize} onChange={setMouthSize} />
           </div>
 
-          <div className="mt-6 rounded-2xl border border-white/10 bg-neutral-950 p-3">
-            <p className="font-mono text-[10px] uppercase leading-relaxed tracking-widest text-white/40">
-              Tip: keep eyes between rows and mouth above the bottom grid for a crisp, hardware-like look.
-            </p>
-          </div>
+          
 
           {/* Animations panel moved to third column */}
         </aside>
@@ -374,7 +370,7 @@ export default function FaceDesigner() {
         </aside>
       </main>
 
-      <footer className="mx-auto max-w-6xl px-4 pb-8 pt-2">
+      <footer className="w-full px-2 pb-8 pt-2 md:px-4">
         <div className="flex items-center justify-between text-white/30">
           <span className="font-mono text-[10px] uppercase tracking-[0.3em]">v0.1</span>
           <span className="font-mono text-[10px] uppercase tracking-[0.3em]">TE‑style • Mono • Minimal</span>
