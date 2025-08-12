@@ -216,17 +216,30 @@ export default function FaceDesigner() {
         </div>
       </header>
 
-      <main className="grid w-full max-w-none flex-1 min-h-0 items-stretch grid-cols-1 gap-6 px-2 py-4 md:grid-cols-[1.2fr_1fr_1fr] md:px-4">
+      <main
+        className="relative z-0 grid w-full max-w-none flex-1 min-h-0 items-stretch grid-cols-1 gap-6 px-2 py-4 md:grid-cols-[1.2fr_1fr_1fr] md:px-4"
+      >
+        <div className="pointer-events-none absolute inset-0 -z-10">
+          <svg className="h-full w-full" aria-hidden="true">
+            <rect width="100%" height="100%" fill="#0a0a0a" />
+            <defs>
+              <pattern id="grid32" width="32" height="32" patternUnits="userSpaceOnUse">
+                <path d="M32 0 H0 V32" stroke="rgba(255,255,255,0.06)" strokeWidth="0.5" />
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#grid32)" />
+          </svg>
+        </div>
         {/* Preview Panel */}
-        <section className="rounded-3xl border border-white/10 bg-black p-4 md:p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.04)] h-full overflow-auto">
+        <section className="rounded-3xl border border-white/10 bg-neutral-900/60 p-4 md:p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.04)] h-full overflow-auto">
           <div className="mb-3 flex items-center justify-between">
             <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/50">Preview</span>
             <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/30">{W}×{H}</span>
           </div>
 
-          <div className="relative w-full overflow-hidden rounded-2xl border border-white/10 bg-neutral-950 shadow-2xl">
+          <div className="relative w-full overflow-hidden rounded-2xl border border-white/10 bg-black shadow-2xl">
             {/* Scaled canvas frame */}
-            <div className="aspect-[2/1] w-full bg-neutral-950">
+            <div className="aspect-[2/1] w-full bg-black">
               <svg
                 viewBox={`0 0 ${W} ${H}`}
                 className="h-full w-full"
@@ -236,13 +249,13 @@ export default function FaceDesigner() {
                 {/* Background */}
                 <rect x={0} y={0} width={W} height={H} fill="#0a0a0a" />
 
-                {/* Grid pattern (every 8 px) */}
+                {/* Grid pattern (every 32 px) */}
                 <defs>
-                  <pattern id="grid8" width="8" height="8" patternUnits="userSpaceOnUse">
-                    <path d="M8 0 H0 V8" stroke="rgba(255,255,255,0.06)" strokeWidth="0.5" />
+                  <pattern id="grid32" width="32" height="32" patternUnits="userSpaceOnUse">
+                    <path d="M32 0 H0 V32" stroke="rgba(255,255,255,0.06)" strokeWidth="0.5" />
                   </pattern>
                 </defs>
-                <rect x={0} y={0} width={W} height={H} fill="url(#grid8)" />
+                <rect x={0} y={0} width={W} height={H} fill="url(#grid32)" />
 
                 {/* Eyes */}
                 {eyeStyle === "circle" ? (
