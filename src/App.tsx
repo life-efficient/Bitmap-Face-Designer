@@ -246,16 +246,8 @@ export default function FaceDesigner() {
                 shapeRendering="crispEdges"
                 aria-label="Bitmap face canvas"
               >
-                {/* Background */}
-                <rect x={0} y={0} width={W} height={H} fill="#0a0a0a" />
-
-                {/* Grid pattern (every 32 px) */}
-                <defs>
-                  <pattern id="grid32" width="32" height="32" patternUnits="userSpaceOnUse">
-                    <path d="M32 0 H0 V32" stroke="rgba(255,255,255,0.06)" strokeWidth="0.5" />
-                  </pattern>
-                </defs>
-                <rect x={0} y={0} width={W} height={H} fill="url(#grid32)" />
+                {/* OLED black background */}
+                <rect x={0} y={0} width={W} height={H} fill="#000000" />
 
                 {/* Eyes */}
                 {eyeStyle === "circle" ? (
