@@ -283,66 +283,87 @@ export default function FaceDesigner() {
             </button>
           </div>
 
-          <div className="grid gap-4">
-            <div className="grid gap-2">
-              <label htmlFor="eyeStyle" className="flex items-center justify-between font-mono text-[11px] uppercase tracking-widest text-white/60">
-                <span>Eye Style</span>
-                <span className="text-white/40">{eyeStyle}</span>
-              </label>
-              <div
-                id="eyeStyle"
-                role="group"
-                aria-label="Eye Style"
-                className="inline-flex rounded-xl overflow-hidden border border-white/10 bg-neutral-950"
-              >
-                <button
-                  type="button"
-                  onClick={() => setEyeStyle("circle")}
-                  aria-pressed={eyeStyle === "circle"}
-                  className={`px-3 py-2 font-mono text-[12px] uppercase tracking-widest transition focus:outline-none ${
-                    eyeStyle === "circle" ? "bg-white/10 text-white/90" : "text-white/70 hover:bg-white/5"
-                  }`}
-                >
-                  circle
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setEyeStyle("square")}
-                  aria-pressed={eyeStyle === "square"}
-                  className={`px-3 py-2 font-mono text-[12px] uppercase tracking-widest transition focus:outline-none border-l border-white/10 ${
-                    eyeStyle === "square" ? "bg-white/10 text-white/90" : "text-white/70 hover:bg-white/5"
-                  }`}
-                >
-                  square
-                </button>
+          <div className="grid gap-6">
+            {/* Eyes group */}
+            <div className="grid gap-3">
+              <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
+                <div className="h-px bg-white/10" aria-hidden="true" />
+                <h3 className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/50 text-center">Eyes</h3>
+                <div className="h-px bg-white/10" aria-hidden="true" />
+              </div>
+              <div className="grid gap-4">
+                <div className="grid gap-2">
+                  <label htmlFor="eyeStyle" className="flex items-center justify-between font-mono text-[11px] uppercase tracking-widest text-white/60">
+                    <span>Eye Style</span>
+                    <span className="text-white/40">{eyeStyle}</span>
+                  </label>
+                  <div
+                    id="eyeStyle"
+                    role="group"
+                    aria-label="Eye Style"
+                    className="inline-flex rounded-xl overflow-hidden border border-white/10 bg-neutral-950"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setEyeStyle("circle")}
+                      aria-pressed={eyeStyle === "circle"}
+                      className={`px-3 py-2 font-mono text-[12px] uppercase tracking-widest transition focus:outline-none ${
+                        eyeStyle === "circle" ? "bg-white/10 text-white/90" : "text-white/70 hover:bg-white/5"
+                      }`}
+                    >
+                      circle
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setEyeStyle("square")}
+                      aria-pressed={eyeStyle === "square"}
+                      className={`px-3 py-2 font-mono text-[12px] uppercase tracking-widest transition focus:outline-none border-l border-white/10 ${
+                        eyeStyle === "square" ? "bg-white/10 text-white/90" : "text-white/70 hover:bg-white/5"
+                      }`}
+                    >
+                      square
+                    </button>
+                  </div>
+                </div>
+
+                <LabeledSlider
+                  id="eyeSpacing"
+                  label="Eye Spacing"
+                  min={16}
+                  max={96}
+                  step={1}
+                  value={eyeSpacing}
+                  onChange={setEyeSpacing}
+                />
+                <LabeledSlider id="eyeY" label="Eye Y" min={8} max={H - 8} step={1} value={eyeY} onChange={setEyeY} />
+                <LabeledSlider id="eyeWidth" label="Eye Width" min={4} max={32} step={1} value={eyeWidth} onChange={setEyeWidth} />
+                <LabeledSlider id="eyeHeight" label="Eye Height" min={4} max={32} step={1} value={eyeHeight} onChange={setEyeHeight} />
+                {eyeStyle === "square" && (
+                  <LabeledSlider
+                    id="eyeRadius"
+                    label="Eye Radius"
+                    min={0}
+                    max={Math.floor(Math.min(safeEyeWidth, safeEyeHeight) / 2)}
+                    step={1}
+                    value={eyeRadius}
+                    onChange={setEyeRadius}
+                  />
+                )}
               </div>
             </div>
 
-            <LabeledSlider
-              id="eyeSpacing"
-              label="Eye Spacing"
-              min={16}
-              max={96}
-              step={1}
-              value={eyeSpacing}
-              onChange={setEyeSpacing}
-            />
-            <LabeledSlider id="eyeY" label="Eye Y" min={8} max={H - 8} step={1} value={eyeY} onChange={setEyeY} />
-            <LabeledSlider id="mouthY" label="Mouth Y" min={Math.ceil(H / 2)} max={H - 4} step={1} value={mouthY} onChange={setMouthY} />
-            <LabeledSlider id="eyeWidth" label="Eye Width" min={4} max={32} step={1} value={eyeWidth} onChange={setEyeWidth} />
-            <LabeledSlider id="eyeHeight" label="Eye Height" min={4} max={32} step={1} value={eyeHeight} onChange={setEyeHeight} />
-            {eyeStyle === "square" && (
-              <LabeledSlider
-                id="eyeRadius"
-                label="Eye Radius"
-                min={0}
-                max={Math.floor(Math.min(safeEyeWidth, safeEyeHeight) / 2)}
-                step={1}
-                value={eyeRadius}
-                onChange={setEyeRadius}
-              />
-            )}
-            <LabeledSlider id="mouthSize" label="Mouth Size" min={8} max={W - 8} step={1} value={mouthSize} onChange={setMouthSize} />
+            {/* Mouth group */}
+            <div className="grid gap-3">
+              <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
+                <div className="h-px bg-white/10" aria-hidden="true" />
+                <h3 className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/50 text-center">Mouth</h3>
+                <div className="h-px bg-white/10" aria-hidden="true" />
+              </div>
+              <div className="grid gap-4">
+                <LabeledSlider id="mouthY" label="Mouth Y" min={Math.ceil(H / 2)} max={H - 4} step={1} value={mouthY} onChange={setMouthY} />
+                <LabeledSlider id="mouthSize" label="Mouth Size" min={8} max={W - 8} step={1} value={mouthSize} onChange={setMouthSize} />
+              </div>
+            </div>
           </div>
 
           
