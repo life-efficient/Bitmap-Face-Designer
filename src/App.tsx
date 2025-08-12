@@ -216,7 +216,7 @@ export default function FaceDesigner() {
         </div>
       </header>
 
-      <main className="mx-auto grid max-w-6xl grid-cols-1 gap-6 p-4 md:grid-cols-[1.2fr_1fr]">
+      <main className="mx-auto grid max-w-6xl grid-cols-1 gap-6 p-4 md:grid-cols-[1.2fr_1fr_1fr]">
         {/* Preview Panel */}
         <section className="rounded-3xl border border-white/10 bg-black p-4 md:p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.04)]">
           <div className="mb-3 flex items-center justify-between">
@@ -286,16 +286,7 @@ export default function FaceDesigner() {
             </div>
           </div>
 
-          {/* Live readout */}
-          <div className="mt-4 grid grid-cols-2 gap-2 md:grid-cols-6">
-            <Readout label="Eye Style" value={eyeStyle} />
-            <Readout label="Eye Spacing" value={`${eyeSpacing}`} />
-            <Readout label="Eye Y" value={`${safeEyeY}`} />
-            <Readout label="Mouth Y" value={`${safeMouthY}`} />
-            <Readout label="Eye Width" value={`${safeEyeWidth}`} />
-            <Readout label="Eye Height" value={`${safeEyeHeight}`} />
-            <Readout label="Mouth Size" value={`${safeMouthW}`} />
-          </div>
+          {/* Live readout removed */}
         </section>
 
         {/* Controls */}
@@ -352,33 +343,33 @@ export default function FaceDesigner() {
             </p>
           </div>
 
-          {/* Animations panel */}
-          <div className="mt-6 rounded-2xl border border-white/10 bg-neutral-950 p-4">
-            <div className="mb-3 flex items-center justify-between">
-              <h3 className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/60">Animations</h3>
-              {selectedAnimationId && (
-                <span className="font-mono text-[10px] uppercase tracking-widest text-white/40">
-                  {animations.find((a) => a.id === selectedAnimationId)?.frames.length ?? 0} frames
-                </span>
-              )}
-            </div>
-            <div className="grid gap-2">
-              <label className="font-mono text-[10px] uppercase tracking-widest text-white/50">Current</label>
-              <select
-                className="w-full rounded-xl border border-white/10 bg-neutral-900 px-3 py-2 font-mono text-[12px] uppercase tracking-widest text-white/80 outline-none"
-                value={selectedAnimationId ?? ""}
-                onChange={(e) => setSelectedAnimationId(e.target.value || null)}
-              >
-                <option value="" disabled>
-                  None
+          {/* Animations panel moved to third column */}
+        </aside>
+
+        {/* Animations Column */}
+        <aside className="rounded-3xl border border-white/10 bg-neutral-900/60 p-4 md:p-6">
+          <h2 className="mb-4 font-mono text-xs uppercase tracking-[0.3em] text-white/60">Animations</h2>
+          <div className="mb-3 flex items-center justify-between">
+            <span className="font-mono text-[10px] uppercase tracking-widest text-white/40">
+              {selectedAnimationId ? animations.find((a) => a.id === selectedAnimationId)?.frames.length ?? 0 : 0} frames
+            </span>
+          </div>
+          <div className="grid gap-2">
+            <label className="font-mono text-[10px] uppercase tracking-widest text-white/50">Current</label>
+            <select
+              className="w-full rounded-xl border border-white/10 bg-neutral-900 px-3 py-2 font-mono text-[12px] uppercase tracking-widest text-white/80 outline-none"
+              value={selectedAnimationId ?? ""}
+              onChange={(e) => setSelectedAnimationId(e.target.value || null)}
+            >
+              <option value="" disabled>
+                None
+              </option>
+              {animations.map((a) => (
+                <option key={a.id} value={a.id}>
+                  {a.name} ({a.frames.length})
                 </option>
-                {animations.map((a) => (
-                  <option key={a.id} value={a.id}>
-                    {a.name} ({a.frames.length})
-                  </option>
-                ))}
-              </select>
-            </div>
+              ))}
+            </select>
           </div>
         </aside>
       </main>
