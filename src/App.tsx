@@ -190,13 +190,6 @@ export default function FaceDesigner() {
               Save Keyframe
             </button>
             <button
-              onClick={randomize}
-              className="rounded-xl border border-white/10 px-3 py-1.5 font-mono text-[11px] uppercase tracking-widest text-white/80 transition hover:bg-white/5"
-              aria-label="Randomize parameters"
-            >
-              Randomize
-            </button>
-            <button
               onClick={reset}
               className="rounded-xl border border-white/10 px-3 py-1.5 font-mono text-[11px] uppercase tracking-widest text-white/80 transition hover:bg-white/5"
               aria-label="Reset parameters"
@@ -287,7 +280,16 @@ export default function FaceDesigner() {
 
         {/* Controls */}
         <aside className="rounded-3xl border border-white/10 bg-neutral-900 p-4 md:p-6 h-full overflow-auto">
-          <h2 className="mb-4 font-mono text-xs uppercase tracking-[0.3em] text-white/60">Controls</h2>
+          <div className="mb-4 flex items-center justify-between">
+            <h2 className="font-mono text-xs uppercase tracking-[0.3em] text-white/60">Controls</h2>
+            <button
+              onClick={randomize}
+              className="rounded-xl border border-white/10 px-3 py-1.5 font-mono text-[11px] uppercase tracking-widest text-white/80 transition hover:bg-white/5"
+              aria-label="Randomize parameters"
+            >
+              Randomize
+            </button>
+          </div>
 
           <div className="grid gap-4">
             <div className="grid gap-2">
@@ -340,22 +342,24 @@ export default function FaceDesigner() {
 
         {/* Animations Column */}
         <aside className="rounded-3xl border border-white/10 bg-neutral-900 p-4 md:p-6 h-full overflow-auto">
-          <h2 className="mb-4 font-mono text-xs uppercase tracking-[0.3em] text-white/60">Animations</h2>
           <div className="mb-3 flex items-center justify-between">
+            <h2 className="font-mono text-xs uppercase tracking-[0.3em] text-white/60">Animations</h2>
+            <button
+              onClick={addAnimation}
+              className="inline-flex items-center gap-1 rounded-xl border border-white/10 px-3 py-1.5 font-mono text-[11px] uppercase tracking-widest text-white/80 transition hover:bg-white/5"
+              aria-label="Add animation"
+            >
+              <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true" className="opacity-80">
+                <path d="M6 1v10M1 6h10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+              </svg>
+              Add Animation
+            </button>
+          </div>
+          <div className="mb-3">
             <span className="font-mono text-[10px] uppercase tracking-widest text-white/40">
               {animations.find((a) => a.id === selectedAnimationId)?.frames.length ?? 0} frames
             </span>
           </div>
-          <button
-            onClick={addAnimation}
-            className="mb-3 inline-flex items-center gap-1 rounded-xl border border-white/10 px-3 py-1.5 font-mono text-[11px] uppercase tracking-widest text-white/80 transition hover:bg-white/5"
-            aria-label="Add animation"
-          >
-            <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true" className="opacity-80">
-              <path d="M6 1v10M1 6h10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-            </svg>
-            Add Animation
-          </button>
           <div className="grid gap-3">
             {animations.map((a) => {
               const expanded = selectedAnimationId === a.id;
