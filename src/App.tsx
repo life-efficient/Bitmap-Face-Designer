@@ -10,7 +10,7 @@ export default function FaceDesigner() {
   const H = 64;
 
   // Params
-  const [eyeStyle, setEyeStyle] = useState<"circle" | "square">("circle");
+  const [eyeStyle, setEyeStyle] = useState<"circle" | "square">("square");
   const [eyeSpacing, setEyeSpacing] = useState<number>(48); // distance between eye centers
   const [eyeY, setEyeY] = useState<number>(24);
   const [mouthY, setMouthY] = useState<number>(46);
