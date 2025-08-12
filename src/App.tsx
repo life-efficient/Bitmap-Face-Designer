@@ -25,8 +25,9 @@ export default function FaceDesigner() {
     name: string;
     frames: boolean[][]; // each frame is W*H flattened boolean array
   };
-  const [animations, setAnimations] = useState<Animation[]>([]);
-  const [selectedAnimationId, setSelectedAnimationId] = useState<string | null>(null);
+  const initialAnim = useMemo<Animation>(() => ({ id: `${Date.now()}` , name: "Anim 1", frames: [] }), []);
+  const [animations, setAnimations] = useState<Animation[]>([initialAnim]);
+  const [selectedAnimationId, setSelectedAnimationId] = useState<string>(initialAnim.id);
 
   // Derived positions
   const cx = W / 2;
@@ -181,18 +182,8 @@ export default function FaceDesigner() {
           </div>
           <div className="flex items-center gap-2">
             <button
-              onClick={addAnimation}
-              className="inline-flex items-center gap-1 rounded-xl border border-white/10 px-3 py-1.5 font-mono text-[11px] uppercase tracking-widest text-white/80 transition hover:bg-white/5"
-              aria-label="Add animation"
-            >
-              <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true" className="opacity-80">
-                <path d="M6 1v10M1 6h10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-              </svg>
-              Add Animation
-            </button>
-            <button
               onClick={saveKeyframe}
-              disabled={!selectedAnimationId}
+              disabled={animations.length === 0}
               className="rounded-xl border border-white/10 px-3 py-1.5 font-mono text-[11px] uppercase tracking-widest text-white/80 transition hover:bg-white/5 disabled:opacity-40 disabled:pointer-events-none"
               aria-label="Save keyframe to animation"
             >
@@ -352,19 +343,26 @@ export default function FaceDesigner() {
           <h2 className="mb-4 font-mono text-xs uppercase tracking-[0.3em] text-white/60">Animations</h2>
           <div className="mb-3 flex items-center justify-between">
             <span className="font-mono text-[10px] uppercase tracking-widest text-white/40">
-              {selectedAnimationId ? animations.find((a) => a.id === selectedAnimationId)?.frames.length ?? 0 : 0} frames
+              {animations.find((a) => a.id === selectedAnimationId)?.frames.length ?? 0} frames
             </span>
           </div>
+          <button
+            onClick={addAnimation}
+            className="mb-3 inline-flex items-center gap-1 rounded-xl border border-white/10 px-3 py-1.5 font-mono text-[11px] uppercase tracking-widest text-white/80 transition hover:bg-white/5"
+            aria-label="Add animation"
+          >
+            <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true" className="opacity-80">
+              <path d="M6 1v10M1 6h10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+            </svg>
+            Add Animation
+          </button>
           <div className="grid gap-2">
             <label className="font-mono text-[10px] uppercase tracking-widest text-white/50">Current</label>
             <select
               className="w-full rounded-xl border border-white/10 bg-neutral-900 px-3 py-2 font-mono text-[12px] uppercase tracking-widest text-white/80 outline-none"
-              value={selectedAnimationId ?? ""}
-              onChange={(e) => setSelectedAnimationId(e.target.value || null)}
+              value={selectedAnimationId}
+              onChange={(e) => setSelectedAnimationId(e.target.value)}
             >
-              <option value="" disabled>
-                None
-              </option>
               {animations.map((a) => (
                 <option key={a.id} value={a.id}>
                   {a.name} ({a.frames.length})
