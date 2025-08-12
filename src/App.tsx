@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 
 // Parametric Bitmap Face Designer — minimalist, TE-inspired
 // Single-file React + Tailwind. No external UI libs. Default export renders the full app.
@@ -356,19 +356,35 @@ export default function FaceDesigner() {
             </svg>
             Add Animation
           </button>
-          <div className="grid gap-2">
-            <label className="font-mono text-[10px] uppercase tracking-widest text-white/50">Current</label>
-            <select
-              className="w-full rounded-xl border border-white/10 bg-neutral-900 px-3 py-2 font-mono text-[12px] uppercase tracking-widest text-white/80 outline-none"
-              value={selectedAnimationId}
-              onChange={(e) => setSelectedAnimationId(e.target.value)}
-            >
-              {animations.map((a) => (
-                <option key={a.id} value={a.id}>
-                  {a.name} ({a.frames.length})
-                </option>
-              ))}
-            </select>
+          <div className="grid gap-3">
+            {animations.map((a) => {
+              const expanded = selectedAnimationId === a.id;
+              return (
+                <div key={a.id} className="rounded-xl border border-white/10 bg-neutral-950/40">
+                  <button
+                    onClick={() => setSelectedAnimationId(a.id)}
+                    className="flex w-full items-center justify-between px-3 py-2"
+                    aria-expanded={expanded}
+                  >
+                    <span className="font-mono text-[11px] uppercase tracking-widest text-white/80">{a.name}</span>
+                    <span className="font-mono text-[10px] uppercase tracking-widest text-white/50">{a.frames.length} frames</span>
+                  </button>
+                  {expanded && (
+                    <div className="border-t border-white/10 p-3">
+                      {a.frames.length === 0 ? (
+                        <div className="font-mono text-[10px] uppercase tracking-widest text-white/40">No keyframes yet</div>
+                      ) : (
+                        <div className="grid grid-cols-4 gap-2">
+                          {a.frames.map((f, idx) => (
+                            <FrameThumb key={idx} frame={f} width={W} height={H} scale={2} />
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </aside>
       </main>
@@ -379,15 +395,6 @@ export default function FaceDesigner() {
           <span className="font-mono text-[10px] uppercase tracking-[0.3em]">TE‑style • Mono • Minimal</span>
         </div>
       </footer>
-    </div>
-  );
-}
-
-function Readout({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-xl border border-white/10 bg-neutral-950 px-3 py-2">
-      <div className="font-mono text-[9px] uppercase tracking-[0.25em] text-white/40">{label}</div>
-      <div className="font-mono text-sm tracking-widest text-white/80">{value}</div>
     </div>
   );
 }
@@ -429,4 +436,27 @@ function LabeledSlider({
       />
     </div>
   );
+}
+
+function FrameThumb({ frame, width, height, scale = 2 }: { frame: boolean[]; width: number; height: number; scale?: number }) {
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    canvas.width = width * scale;
+    canvas.height = height * scale;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    ctx.fillStyle = "#000";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#eaeaea";
+    for (let y = 0; y < height; y++) {
+      for (let x = 0; x < width; x++) {
+        if (frame[y * width + x]) {
+          ctx.fillRect(x * scale, y * scale, scale, scale);
+        }
+      }
+    }
+  }, [frame, width, height, scale]);
+  return <canvas ref={canvasRef} className="rounded border border-white/10 bg-black" />;
 }
