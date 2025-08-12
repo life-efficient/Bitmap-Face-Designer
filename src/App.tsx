@@ -231,7 +231,7 @@ export default function FaceDesigner() {
           </svg>
         </div>
         {/* Preview Panel */}
-        <section className="rounded-3xl border border-white/10 bg-neutral-900/60 p-4 md:p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.04)] h-full overflow-auto">
+        <section className="rounded-3xl border border-white/10 bg-neutral-900 p-4 md:p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.04)] h-full overflow-auto">
           <div className="mb-3 flex items-center justify-between">
             <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/50">Preview</span>
             <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/30">{W}×{H}</span>
@@ -295,7 +295,7 @@ export default function FaceDesigner() {
         </section>
 
         {/* Controls */}
-        <aside className="rounded-3xl border border-white/10 bg-neutral-900/60 p-4 md:p-6 h-full overflow-auto">
+        <aside className="rounded-3xl border border-white/10 bg-neutral-900 p-4 md:p-6 h-full overflow-auto">
           <h2 className="mb-4 font-mono text-xs uppercase tracking-[0.3em] text-white/60">Controls</h2>
 
           <div className="grid gap-4">
@@ -348,7 +348,7 @@ export default function FaceDesigner() {
         </aside>
 
         {/* Animations Column */}
-        <aside className="rounded-3xl border border-white/10 bg-neutral-900/60 p-4 md:p-6 h-full overflow-auto">
+        <aside className="rounded-3xl border border-white/10 bg-neutral-900 p-4 md:p-6 h-full overflow-auto">
           <h2 className="mb-4 font-mono text-xs uppercase tracking-[0.3em] text-white/60">Animations</h2>
           <div className="mb-3 flex items-center justify-between">
             <span className="font-mono text-[10px] uppercase tracking-widest text-white/40">
