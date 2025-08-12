@@ -171,7 +171,7 @@ export default function FaceDesigner() {
   }
 
   return (
-    <div className="min-h-screen w-full bg-neutral-950 text-neutral-200 antialiased selection:bg-white/10">
+    <div className="min-h-screen w-full bg-neutral-950 text-neutral-200 antialiased selection:bg-white/10 flex flex-col">
       {/* Header */}
       <header className="sticky top-0 z-10 border-b border-white/10 bg-neutral-950/80 backdrop-blur-sm">
         <div className="flex w-full items-center justify-between px-2 py-4 md:px-4">
@@ -216,9 +216,9 @@ export default function FaceDesigner() {
         </div>
       </header>
 
-      <main className="grid w-full max-w-none grid-cols-1 gap-6 px-2 py-4 md:grid-cols-[1.2fr_1fr_1fr] md:px-4">
+      <main className="grid w-full max-w-none flex-1 min-h-0 items-stretch grid-cols-1 gap-6 px-2 py-4 md:grid-cols-[1.2fr_1fr_1fr] md:px-4">
         {/* Preview Panel */}
-        <section className="rounded-3xl border border-white/10 bg-black p-4 md:p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.04)]">
+        <section className="rounded-3xl border border-white/10 bg-black p-4 md:p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.04)] h-full overflow-auto">
           <div className="mb-3 flex items-center justify-between">
             <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/50">Preview</span>
             <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/30">{W}×{H}</span>
@@ -290,7 +290,7 @@ export default function FaceDesigner() {
         </section>
 
         {/* Controls */}
-        <aside className="rounded-3xl border border-white/10 bg-neutral-900/60 p-4 md:p-6">
+        <aside className="rounded-3xl border border-white/10 bg-neutral-900/60 p-4 md:p-6 h-full overflow-auto">
           <h2 className="mb-4 font-mono text-xs uppercase tracking-[0.3em] text-white/60">Controls</h2>
 
           <div className="grid gap-4">
@@ -343,7 +343,7 @@ export default function FaceDesigner() {
         </aside>
 
         {/* Animations Column */}
-        <aside className="rounded-3xl border border-white/10 bg-neutral-900/60 p-4 md:p-6">
+        <aside className="rounded-3xl border border-white/10 bg-neutral-900/60 p-4 md:p-6 h-full overflow-auto">
           <h2 className="mb-4 font-mono text-xs uppercase tracking-[0.3em] text-white/60">Animations</h2>
           <div className="mb-3 flex items-center justify-between">
             <span className="font-mono text-[10px] uppercase tracking-widest text-white/40">
