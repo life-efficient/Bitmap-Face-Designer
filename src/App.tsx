@@ -209,8 +209,8 @@ export default function FaceDesigner() {
         {/* Preview Panel */}
         <section className="rounded-3xl border border-white/10 bg-neutral-900 p-4 md:p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.04)] h-full overflow-auto">
           <div className="mb-3 flex items-center justify-between">
-            <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/50">Preview</span>
-            <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/30">{W}×{H}</span>
+            <h2 className="font-mono text-xs uppercase tracking-[0.3em] text-white/60">Preview</h2>
+            <span className="font-mono text-xs uppercase tracking-[0.3em] text-white/60">{W}×{H}</span>
           </div>
 
           <div className="relative w-full overflow-hidden rounded-2xl border border-white/10 bg-black shadow-2xl">
