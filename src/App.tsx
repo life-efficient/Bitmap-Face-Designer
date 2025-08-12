@@ -293,9 +293,8 @@ export default function FaceDesigner() {
               </div>
               <div className="grid gap-4">
                 <div className="grid gap-2">
-                  <label htmlFor="eyeStyle" className="flex items-center justify-between font-mono text-[11px] uppercase tracking-widest text-white/60">
-                    <span>Eye Style</span>
-                    <span className="text-white/40">{eyeStyle}</span>
+                  <label htmlFor="eyeStyle" className="font-mono text-[11px] uppercase tracking-widest text-white/60">
+                    Eye Style
                   </label>
                   <div
                     id="eyeStyle"
@@ -467,7 +466,7 @@ function LabeledSlider({
 }) {
   return (
     <div className="grid gap-2">
-      <div className="flex items-center gap-3">
+      <div className="grid grid-cols-[6rem_1fr_auto] items-center gap-3">
         <label htmlFor={id} className="font-mono text-[11px] uppercase tracking-widest text-white/60 whitespace-nowrap">
           {label}
         </label>
@@ -479,7 +478,7 @@ function LabeledSlider({
           step={step}
           value={value}
           onChange={(e) => onChange(Number(e.target.value))}
-          className="h-2 flex-1 cursor-ew-resize appearance-none rounded-full bg-white/10 accent-white/80 hover:accent-white transition"
+          className="h-2 w-full cursor-ew-resize appearance-none rounded-full bg-white/10 accent-white/80 hover:accent-white transition"
         />
         <span className="font-mono text-[11px] tracking-widest text-white/40 w-[3.5ch] text-right">{value}</span>
       </div>
