@@ -374,7 +374,7 @@ export default function FaceDesigner() {
                       {a.frames.length === 0 ? (
                         <div className="font-mono text-[10px] uppercase tracking-widest text-white/40">No keyframes yet</div>
                       ) : (
-                        <div className="grid grid-cols-4 gap-2">
+                        <div className="grid grid-cols-[repeat(auto-fill,minmax(96px,1fr))] gap-2">
                           {a.frames.map((f, idx) => (
                             <FrameThumb key={idx} frame={f} width={W} height={H} scale={2} />
                           ))}
@@ -458,5 +458,5 @@ function FrameThumb({ frame, width, height, scale = 2 }: { frame: boolean[]; wid
       }
     }
   }, [frame, width, height, scale]);
-  return <canvas ref={canvasRef} className="rounded border border-white/10 bg-black" />;
+  return <canvas ref={canvasRef} className="w-full h-auto rounded border border-white/10 bg-black" />;
 }
