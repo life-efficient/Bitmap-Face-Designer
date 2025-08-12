@@ -182,14 +182,6 @@ export default function FaceDesigner() {
           </div>
           <div className="flex items-center gap-2">
             <button
-              onClick={saveKeyframe}
-              disabled={animations.length === 0}
-              className="rounded-xl border border-white/10 px-3 py-1.5 font-mono text-[11px] uppercase tracking-widest text-white/80 transition hover:bg-white/5 disabled:opacity-40 disabled:pointer-events-none"
-              aria-label="Save keyframe to animation"
-            >
-              Save Keyframe
-            </button>
-            <button
               onClick={reset}
               className="rounded-xl border border-white/10 px-3 py-1.5 font-mono text-[11px] uppercase tracking-widest text-white/80 transition hover:bg-white/5"
               aria-label="Reset parameters"
@@ -297,15 +289,33 @@ export default function FaceDesigner() {
                 <span>Eye Style</span>
                 <span className="text-white/40">{eyeStyle}</span>
               </label>
-              <select
+              <div
                 id="eyeStyle"
-                value={eyeStyle}
-                onChange={(e) => setEyeStyle(e.target.value as "circle" | "square")}
-                className="w-full rounded-xl border border-white/10 bg-neutral-950 px-3 py-2 font-mono text-[12px] uppercase tracking-widest text-white/80 outline-none transition focus:ring-2 focus:ring-white/10"
+                role="group"
+                aria-label="Eye Style"
+                className="inline-flex rounded-xl overflow-hidden border border-white/10 bg-neutral-950"
               >
-                <option value="circle">circle</option>
-                <option value="square">square</option>
-              </select>
+                <button
+                  type="button"
+                  onClick={() => setEyeStyle("circle")}
+                  aria-pressed={eyeStyle === "circle"}
+                  className={`px-3 py-2 font-mono text-[12px] uppercase tracking-widest transition focus:outline-none ${
+                    eyeStyle === "circle" ? "bg-white/10 text-white/90" : "text-white/70 hover:bg-white/5"
+                  }`}
+                >
+                  circle
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setEyeStyle("square")}
+                  aria-pressed={eyeStyle === "square"}
+                  className={`px-3 py-2 font-mono text-[12px] uppercase tracking-widest transition focus:outline-none border-l border-white/10 ${
+                    eyeStyle === "square" ? "bg-white/10 text-white/90" : "text-white/70 hover:bg-white/5"
+                  }`}
+                >
+                  square
+                </button>
+              </div>
             </div>
 
             <LabeledSlider
@@ -375,6 +385,16 @@ export default function FaceDesigner() {
                   </button>
                   {expanded && (
                     <div className="border-t border-white/10 p-3">
+                      <div className="mb-2 flex items-center justify-between">
+                        <span className="font-mono text-[10px] uppercase tracking-widest text-white/50">{a.frames.length} frames</span>
+                        <button
+                          onClick={saveKeyframe}
+                          className="rounded-xl border border-white/10 px-3 py-1.5 font-mono text-[11px] uppercase tracking-widest text-white/80 transition hover:bg-white/5"
+                          aria-label={`Save keyframe to ${a.name}`}
+                        >
+                          Save Keyframe
+                        </button>
+                      </div>
                       {a.frames.length === 0 ? (
                         <div className="font-mono text-[10px] uppercase tracking-widest text-white/40">No keyframes yet</div>
                       ) : (
