@@ -3,6 +3,7 @@ import React, { useMemo, useState } from "react";
 // Parametric Bitmap Face Designer — minimalist, TE-inspired
 // Single-file React + Tailwind. No external UI libs. Default export renders the full app.
 // Controls: eye style (circle/square), eye spacing, eye Y, mouth Y, eye width, eye height, eye corner radius (square only), mouth size.
+// Animations: add animations, save keyframes as 1-bit bitmaps (boolean arrays) for export later.
 
 export default function FaceDesigner() {
   // Canvas logical resolution (bitmap space)
@@ -18,6 +19,14 @@ export default function FaceDesigner() {
   const [eyeHeight, setEyeHeight] = useState<number>(16); // full height in px
   const [eyeRadius, setEyeRadius] = useState<number>(1); // corner radius for square eyes
   const [mouthSize, setMouthSize] = useState<number>(56); // mouth width in px (height is derived)
+
+  type Animation = {
+    id: string;
+    name: string;
+    frames: boolean[][]; // each frame is W*H flattened boolean array
+  };
+  const [animations, setAnimations] = useState<Animation[]>([]);
+  const [selectedAnimationId, setSelectedAnimationId] = useState<string | null>(null);
 
   // Derived positions
   const cx = W / 2;
@@ -70,6 +79,97 @@ export default function FaceDesigner() {
     setMouthSize(randMouthW);
   };
 
+  function pointInEllipse(px: number, py: number, cx: number, cy: number, rx: number, ry: number): boolean {
+    if (rx <= 0 || ry <= 0) return false;
+    const nx = (px - cx) / rx;
+    const ny = (py - cy) / ry;
+    return nx * nx + ny * ny <= 1;
+  }
+
+  function pointInRoundedRect(px: number, py: number, cx: number, cy: number, w: number, h: number, r: number): boolean {
+    const x0 = cx - w / 2;
+    const y0 = cy - h / 2;
+    const x1 = cx + w / 2;
+    const y1 = cy + h / 2;
+    const rr = Math.max(0, Math.min(r, Math.min(w, h) / 2));
+
+    // Inside the central rectangles minus corners
+    if (px >= x0 + rr && px <= x1 - rr && py >= y0 && py <= y1) return true;
+    if (px >= x0 && px <= x1 && py >= y0 + rr && py <= y1 - rr) return true;
+
+    if (rr === 0) {
+      return px >= x0 && px <= x1 && py >= y0 && py <= y1;
+    }
+
+    // Corner circles
+    const corners: Array<[number, number]> = [
+      [x0 + rr, y0 + rr],
+      [x1 - rr, y0 + rr],
+      [x0 + rr, y1 - rr],
+      [x1 - rr, y1 - rr],
+    ];
+    for (const [cxr, cyr] of corners) {
+      const dx = px - cxr;
+      const dy = py - cyr;
+      if (dx * dx + dy * dy <= rr * rr) return true;
+    }
+    return false;
+  }
+
+  function computeBitmapFrame(): boolean[] {
+    const frame: boolean[] = new Array(W * H).fill(false);
+    const leftCx = leftEyeX;
+    const rightCx = rightEyeX;
+    const ry = safeEyeHeight / 2;
+    const rx = safeEyeWidth / 2;
+
+    const mouthW = safeMouthW;
+    const mouthHeight = mouthH;
+    const mouthX0 = cx - mouthW / 2;
+    const mouthY0 = safeMouthY - mouthHeight / 2;
+    const mouthX1 = cx + mouthW / 2;
+    const mouthY1 = safeMouthY + mouthHeight / 2;
+
+    for (let y = 0; y < H; y++) {
+      for (let x = 0; x < W; x++) {
+        let on = false;
+        if (eyeStyle === "circle") {
+          on =
+            pointInEllipse(x + 0.5, y + 0.5, leftCx, safeEyeY, rx, ry) ||
+            pointInEllipse(x + 0.5, y + 0.5, rightCx, safeEyeY, rx, ry);
+        } else {
+          on =
+            pointInRoundedRect(x + 0.5, y + 0.5, leftCx, safeEyeY, safeEyeWidth, safeEyeHeight, safeEyeRadius) ||
+            pointInRoundedRect(x + 0.5, y + 0.5, rightCx, safeEyeY, safeEyeWidth, safeEyeHeight, safeEyeRadius);
+        }
+
+        // Mouth (simple rect)
+        if (!on) {
+          on = x + 0.5 >= mouthX0 && x + 0.5 <= mouthX1 && y + 0.5 >= mouthY0 && y + 0.5 <= mouthY1;
+        }
+
+        if (on) frame[y * W + x] = true;
+      }
+    }
+    return frame;
+  }
+
+  function addAnimation() {
+    const id = `${Date.now()}`;
+    const name = `Anim ${animations.length + 1}`;
+    const newAnim: Animation = { id, name, frames: [] };
+    setAnimations((prev) => [...prev, newAnim]);
+    setSelectedAnimationId(id);
+  }
+
+  function saveKeyframe() {
+    if (!selectedAnimationId) return;
+    const frame = computeBitmapFrame();
+    setAnimations((prev) =>
+      prev.map((a) => (a.id === selectedAnimationId ? { ...a, frames: [...a.frames, frame] } : a))
+    );
+  }
+
   return (
     <div className="min-h-screen w-full bg-neutral-950 text-neutral-200 antialiased selection:bg-white/10">
       {/* Header */}
@@ -80,6 +180,24 @@ export default function FaceDesigner() {
             <h1 className="font-mono text-sm tracking-[0.25em] uppercase text-white/80">Bitmap Face Designer</h1>
           </div>
           <div className="flex items-center gap-2">
+            <button
+              onClick={addAnimation}
+              className="inline-flex items-center gap-1 rounded-xl border border-white/10 px-3 py-1.5 font-mono text-[11px] uppercase tracking-widest text-white/80 transition hover:bg-white/5"
+              aria-label="Add animation"
+            >
+              <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true" className="opacity-80">
+                <path d="M6 1v10M1 6h10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+              </svg>
+              Add Animation
+            </button>
+            <button
+              onClick={saveKeyframe}
+              disabled={!selectedAnimationId}
+              className="rounded-xl border border-white/10 px-3 py-1.5 font-mono text-[11px] uppercase tracking-widest text-white/80 transition hover:bg-white/5 disabled:opacity-40 disabled:pointer-events-none"
+              aria-label="Save keyframe to animation"
+            >
+              Save Keyframe
+            </button>
             <button
               onClick={randomize}
               className="rounded-xl border border-white/10 px-3 py-1.5 font-mono text-[11px] uppercase tracking-widest text-white/80 transition hover:bg-white/5"
@@ -232,6 +350,35 @@ export default function FaceDesigner() {
             <p className="font-mono text-[10px] uppercase leading-relaxed tracking-widest text-white/40">
               Tip: keep eyes between rows and mouth above the bottom grid for a crisp, hardware-like look.
             </p>
+          </div>
+
+          {/* Animations panel */}
+          <div className="mt-6 rounded-2xl border border-white/10 bg-neutral-950 p-4">
+            <div className="mb-3 flex items-center justify-between">
+              <h3 className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/60">Animations</h3>
+              {selectedAnimationId && (
+                <span className="font-mono text-[10px] uppercase tracking-widest text-white/40">
+                  {animations.find((a) => a.id === selectedAnimationId)?.frames.length ?? 0} frames
+                </span>
+              )}
+            </div>
+            <div className="grid gap-2">
+              <label className="font-mono text-[10px] uppercase tracking-widest text-white/50">Current</label>
+              <select
+                className="w-full rounded-xl border border-white/10 bg-neutral-900 px-3 py-2 font-mono text-[12px] uppercase tracking-widest text-white/80 outline-none"
+                value={selectedAnimationId ?? ""}
+                onChange={(e) => setSelectedAnimationId(e.target.value || null)}
+              >
+                <option value="" disabled>
+                  None
+                </option>
+                {animations.map((a) => (
+                  <option key={a.id} value={a.id}>
+                    {a.name} ({a.frames.length})
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
         </aside>
       </main>
