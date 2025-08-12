@@ -292,8 +292,8 @@ export default function FaceDesigner() {
                 <div className="h-px bg-white/10" aria-hidden="true" />
               </div>
               <div className="grid gap-4">
-                <div className="grid gap-2">
-                  <label htmlFor="eyeStyle" className="font-mono text-[11px] uppercase tracking-widest text-white/60">
+                <div className="grid grid-cols-[6rem_1fr_auto] items-center gap-3">
+                  <label htmlFor="eyeStyle" className="font-mono text-[11px] uppercase tracking-widest text-white/60 whitespace-nowrap">
                     Eye Style
                   </label>
                   <div
@@ -327,6 +327,7 @@ export default function FaceDesigner() {
                       square
                     </button>
                   </div>
+                  <div aria-hidden="true" />
                 </div>
 
                 <LabeledSlider
@@ -440,7 +441,7 @@ export default function FaceDesigner() {
       <footer className="w-full px-2 pb-8 pt-2 md:px-4">
         <div className="flex items-center justify-between text-white/30">
           <span className="font-mono text-[10px] uppercase tracking-[0.3em]">v0.1</span>
-          <span className="font-mono text-[10px] uppercase tracking-[0.3em]">TE‑style • Mono • Minimal</span>
+          <span className="font-mono text-[10px] uppercase tracking-[0.3em]">Mono • Minimal</span>
         </div>
       </footer>
     </div>
