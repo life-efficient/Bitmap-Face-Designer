@@ -28,8 +28,8 @@ export default function FaceDesigner() {
 
   const safeEyeWidth = clamp(eyeWidth, 4, 32);
   const safeEyeHeight = clamp(eyeHeight, 4, 32);
-  const safeEyeY = clamp(eyeY, safeEyeHeight / 2, H - safeEyeHeight / 2);
-  const safeMouthY = clamp(mouthY, 8, H - 4);
+  const safeEyeY = clamp(eyeY, safeEyeHeight / 2, H / 2);
+  const safeMouthY = clamp(mouthY, Math.ceil(H / 2), H - 4);
   const safeMouthW = clamp(mouthSize, 8, W - 8);
   const mouthH = Math.max(2, Math.round(safeMouthW / 12)); // derived thickness for a clean look
 
@@ -51,8 +51,8 @@ export default function FaceDesigner() {
     const randEyeW = randInt(4, 32);
     const randEyeH = randInt(4, 32);
     const randSpacing = randInt(16, 96);
-    const randEyeY = randInt(Math.ceil(randEyeH / 2), H - Math.ceil(randEyeH / 2));
-    const randMouthY = randInt(8, H - 4);
+    const randEyeY = randInt(Math.ceil(randEyeH / 2), Math.floor(H / 2));
+    const randMouthY = randInt(Math.ceil(H / 2), H - 4);
     const randMouthW = randInt(8, W - 8);
 
     setEyeStyle(style);
@@ -205,7 +205,7 @@ export default function FaceDesigner() {
               onChange={setEyeSpacing}
             />
             <LabeledSlider id="eyeY" label="Eye Y" min={8} max={H - 8} step={1} value={eyeY} onChange={setEyeY} />
-            <LabeledSlider id="mouthY" label="Mouth Y" min={8} max={H - 4} step={1} value={mouthY} onChange={setMouthY} />
+            <LabeledSlider id="mouthY" label="Mouth Y" min={Math.ceil(H / 2)} max={H - 4} step={1} value={mouthY} onChange={setMouthY} />
             <LabeledSlider id="eyeWidth" label="Eye Width" min={4} max={32} step={1} value={eyeWidth} onChange={setEyeWidth} />
             <LabeledSlider id="eyeHeight" label="Eye Height" min={4} max={32} step={1} value={eyeHeight} onChange={setEyeHeight} />
             <LabeledSlider id="mouthSize" label="Mouth Size" min={8} max={W - 8} step={1} value={mouthSize} onChange={setMouthSize} />
