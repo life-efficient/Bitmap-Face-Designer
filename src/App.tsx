@@ -2,7 +2,7 @@ import React, { useMemo, useState } from "react";
 
 // Parametric Bitmap Face Designer — minimalist, TE-inspired
 // Single-file React + Tailwind. No external UI libs. Default export renders the full app.
-// Controls: eye style (circle/square), eye spacing, eye Y, mouth Y, eye size, mouth size.
+// Controls: eye style (circle/square), eye spacing, eye Y, mouth Y, eye width, eye height, mouth size.
 
 export default function FaceDesigner() {
   // Canvas logical resolution (bitmap space)
@@ -14,20 +14,22 @@ export default function FaceDesigner() {
   const [eyeSpacing, setEyeSpacing] = useState<number>(48); // distance between eye centers
   const [eyeY, setEyeY] = useState<number>(24);
   const [mouthY, setMouthY] = useState<number>(46);
-  const [eyeSize, setEyeSize] = useState<number>(8); // circle radius or half-size for square
+  const [eyeWidth, setEyeWidth] = useState<number>(16); // full width in px
+  const [eyeHeight, setEyeHeight] = useState<number>(16); // full height in px
   const [mouthSize, setMouthSize] = useState<number>(56); // mouth width in px (height is derived)
 
   // Derived positions
   const cx = W / 2;
-  const leftEyeX = useMemo(() => Math.max(eyeSize, cx - eyeSpacing / 2), [cx, eyeSpacing, eyeSize]);
-  const rightEyeX = useMemo(() => Math.min(W - eyeSize, cx + eyeSpacing / 2), [cx, eyeSpacing, eyeSize, W]);
+  const leftEyeX = useMemo(() => Math.max(eyeWidth / 2, cx - eyeSpacing / 2), [cx, eyeSpacing, eyeWidth]);
+  const rightEyeX = useMemo(() => Math.min(W - eyeWidth / 2, cx + eyeSpacing / 2), [cx, eyeSpacing, eyeWidth, W]);
 
   // Keep values within safe ranges
   const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(max, v));
 
-  const safeEyeY = clamp(eyeY, eyeSize, H - eyeSize);
+  const safeEyeWidth = clamp(eyeWidth, 4, 32);
+  const safeEyeHeight = clamp(eyeHeight, 4, 32);
+  const safeEyeY = clamp(eyeY, safeEyeHeight / 2, H - safeEyeHeight / 2);
   const safeMouthY = clamp(mouthY, 8, H - 4);
-  const safeEyeSize = clamp(eyeSize, 2, 16);
   const safeMouthW = clamp(mouthSize, 8, W - 8);
   const mouthH = Math.max(2, Math.round(safeMouthW / 12)); // derived thickness for a clean look
 
@@ -36,7 +38,8 @@ export default function FaceDesigner() {
     setEyeSpacing(48);
     setEyeY(24);
     setMouthY(46);
-    setEyeSize(8);
+    setEyeWidth(16);
+    setEyeHeight(16);
     setMouthSize(56);
   };
 
@@ -90,24 +93,24 @@ export default function FaceDesigner() {
                 {/* Eyes */}
                 {eyeStyle === "circle" ? (
                   <>
-                    <circle cx={leftEyeX} cy={safeEyeY} r={safeEyeSize} fill="#eaeaea" />
-                    <circle cx={rightEyeX} cy={safeEyeY} r={safeEyeSize} fill="#eaeaea" />
+                    <ellipse cx={leftEyeX} cy={safeEyeY} rx={safeEyeWidth / 2} ry={safeEyeHeight / 2} fill="#eaeaea" />
+                    <ellipse cx={rightEyeX} cy={safeEyeY} rx={safeEyeWidth / 2} ry={safeEyeHeight / 2} fill="#eaeaea" />
                   </>
                 ) : (
                   <>
                     <rect
-                      x={leftEyeX - safeEyeSize}
-                      y={safeEyeY - safeEyeSize}
-                      width={safeEyeSize * 2}
-                      height={safeEyeSize * 2}
+                      x={leftEyeX - safeEyeWidth / 2}
+                      y={safeEyeY - safeEyeHeight / 2}
+                      width={safeEyeWidth}
+                      height={safeEyeHeight}
                       rx={1}
                       fill="#eaeaea"
                     />
                     <rect
-                      x={rightEyeX - safeEyeSize}
-                      y={safeEyeY - safeEyeSize}
-                      width={safeEyeSize * 2}
-                      height={safeEyeSize * 2}
+                      x={rightEyeX - safeEyeWidth / 2}
+                      y={safeEyeY - safeEyeHeight / 2}
+                      width={safeEyeWidth}
+                      height={safeEyeHeight}
                       rx={1}
                       fill="#eaeaea"
                     />
@@ -135,7 +138,8 @@ export default function FaceDesigner() {
             <Readout label="Eye Spacing" value={`${eyeSpacing}`} />
             <Readout label="Eye Y" value={`${safeEyeY}`} />
             <Readout label="Mouth Y" value={`${safeMouthY}`} />
-            <Readout label="Eye Size" value={`${safeEyeSize}`} />
+            <Readout label="Eye Width" value={`${safeEyeWidth}`} />
+            <Readout label="Eye Height" value={`${safeEyeHeight}`} />
             <Readout label="Mouth Size" value={`${safeMouthW}`} />
           </div>
         </section>
@@ -172,7 +176,8 @@ export default function FaceDesigner() {
             />
             <LabeledSlider id="eyeY" label="Eye Y" min={8} max={H - 8} step={1} value={eyeY} onChange={setEyeY} />
             <LabeledSlider id="mouthY" label="Mouth Y" min={8} max={H - 4} step={1} value={mouthY} onChange={setMouthY} />
-            <LabeledSlider id="eyeSize" label="Eye Size" min={2} max={16} step={1} value={eyeSize} onChange={setEyeSize} />
+            <LabeledSlider id="eyeWidth" label="Eye Width" min={4} max={32} step={1} value={eyeWidth} onChange={setEyeWidth} />
+            <LabeledSlider id="eyeHeight" label="Eye Height" min={4} max={32} step={1} value={eyeHeight} onChange={setEyeHeight} />
             <LabeledSlider id="mouthSize" label="Mouth Size" min={8} max={W - 8} step={1} value={mouthSize} onChange={setMouthSize} />
           </div>
 
