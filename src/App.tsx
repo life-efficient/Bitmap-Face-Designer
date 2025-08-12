@@ -183,7 +183,7 @@ export default function FaceDesigner() {
           <div className="flex items-center gap-2">
             <button
               onClick={reset}
-              className="rounded-xl border border-white/10 px-3 py-1.5 font-mono text-[11px] uppercase tracking-widest text-white/80 transition hover:bg-white/5"
+              className="cursor-pointer rounded-xl border border-white/10 px-3 py-1.5 font-mono text-[11px] uppercase tracking-widest text-white/80 transition hover:bg-white/5"
               aria-label="Reset parameters"
             >
               Reset
@@ -276,7 +276,7 @@ export default function FaceDesigner() {
             <h2 className="font-mono text-xs uppercase tracking-[0.3em] text-white/60">Controls</h2>
             <button
               onClick={randomize}
-              className="rounded-xl border border-white/10 px-3 py-1.5 font-mono text-[11px] uppercase tracking-widest text-white/80 transition hover:bg-white/5"
+              className="cursor-pointer rounded-xl border border-white/10 px-3 py-1.5 font-mono text-[11px] uppercase tracking-widest text-white/80 transition hover:bg-white/5"
               aria-label="Randomize parameters"
             >
               Randomize
@@ -301,14 +301,16 @@ export default function FaceDesigner() {
                     id="eyeStyle"
                     role="group"
                     aria-label="Eye Style"
-                    className="inline-flex rounded-xl overflow-hidden border border-white/10 bg-neutral-950"
+                    className="flex items-center gap-2"
                   >
                     <button
                       type="button"
                       onClick={() => setEyeStyle("circle")}
                       aria-pressed={eyeStyle === "circle"}
-                      className={`px-3 py-2 font-mono text-[12px] uppercase tracking-widest transition focus:outline-none ${
-                        eyeStyle === "circle" ? "bg-white/10 text-white/90" : "text-white/70 hover:bg-white/5"
+                      className={`cursor-pointer rounded-xl border px-3 py-2 font-mono text-[12px] uppercase tracking-widest transition focus:outline-none ${
+                        eyeStyle === "circle"
+                          ? "border-white/20 bg-white/10 text-white/90"
+                          : "border-white/10 bg-neutral-950 text-white/70 hover:bg-white/5"
                       }`}
                     >
                       circle
@@ -317,8 +319,10 @@ export default function FaceDesigner() {
                       type="button"
                       onClick={() => setEyeStyle("square")}
                       aria-pressed={eyeStyle === "square"}
-                      className={`px-3 py-2 font-mono text-[12px] uppercase tracking-widest transition focus:outline-none border-l border-white/10 ${
-                        eyeStyle === "square" ? "bg-white/10 text-white/90" : "text-white/70 hover:bg-white/5"
+                      className={`cursor-pointer rounded-xl border px-3 py-2 font-mono text-[12px] uppercase tracking-widest transition focus:outline-none ${
+                        eyeStyle === "square"
+                          ? "border-white/20 bg-white/10 text-white/90"
+                          : "border-white/10 bg-neutral-950 text-white/70 hover:bg-white/5"
                       }`}
                     >
                       square
@@ -377,7 +381,7 @@ export default function FaceDesigner() {
             <h2 className="font-mono text-xs uppercase tracking-[0.3em] text-white/60">Animations</h2>
             <button
               onClick={addAnimation}
-              className="inline-flex items-center gap-1 rounded-xl border border-white/10 px-3 py-1.5 font-mono text-[11px] uppercase tracking-widest text-white/80 transition hover:bg-white/5"
+              className="cursor-pointer inline-flex items-center gap-1 rounded-xl border border-white/10 px-3 py-1.5 font-mono text-[11px] uppercase tracking-widest text-white/80 transition hover:bg-white/5"
               aria-label="Add animation"
             >
               <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true" className="opacity-80">
@@ -398,7 +402,7 @@ export default function FaceDesigner() {
                 <div key={a.id} className="rounded-xl border border-white/10 bg-neutral-950/40">
                   <button
                     onClick={() => setSelectedAnimationId(a.id)}
-                    className="flex w-full items-center justify-between px-3 py-2"
+                    className="cursor-pointer flex w-full items-center justify-between px-3 py-2"
                     aria-expanded={expanded}
                   >
                     <span className="font-mono text-[11px] uppercase tracking-widest text-white/80">{a.name}</span>
@@ -410,7 +414,7 @@ export default function FaceDesigner() {
                         <span className="font-mono text-[10px] uppercase tracking-widest text-white/50">{a.frames.length} frames</span>
                         <button
                           onClick={saveKeyframe}
-                          className="rounded-xl border border-white/10 px-3 py-1.5 font-mono text-[11px] uppercase tracking-widest text-white/80 transition hover:bg-white/5"
+                          className="cursor-pointer rounded-xl border border-white/10 px-3 py-1.5 font-mono text-[11px] uppercase tracking-widest text-white/80 transition hover:bg-white/5"
                           aria-label={`Save keyframe to ${a.name}`}
                         >
                           Save Keyframe
