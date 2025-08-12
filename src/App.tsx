@@ -43,6 +43,27 @@ export default function FaceDesigner() {
     setMouthSize(56);
   };
 
+  const randomize = () => {
+    const randInt = (min: number, max: number) =>
+      Math.floor(Math.random() * (max - min + 1)) + min;
+
+    const style: "circle" | "square" = Math.random() < 0.5 ? "circle" : "square";
+    const randEyeW = randInt(4, 32);
+    const randEyeH = randInt(4, 32);
+    const randSpacing = randInt(16, 96);
+    const randEyeY = randInt(Math.ceil(randEyeH / 2), H - Math.ceil(randEyeH / 2));
+    const randMouthY = randInt(8, H - 4);
+    const randMouthW = randInt(8, W - 8);
+
+    setEyeStyle(style);
+    setEyeWidth(randEyeW);
+    setEyeHeight(randEyeH);
+    setEyeSpacing(randSpacing);
+    setEyeY(randEyeY);
+    setMouthY(randMouthY);
+    setMouthSize(randMouthW);
+  };
+
   return (
     <div className="min-h-screen w-full bg-neutral-950 text-neutral-200 antialiased selection:bg-white/10">
       {/* Header */}
@@ -52,13 +73,22 @@ export default function FaceDesigner() {
             <div className="h-3 w-3 rounded-full bg-white/80 shadow-[0_0_12px_2px_rgba(255,255,255,0.3)]" />
             <h1 className="font-mono text-sm tracking-[0.25em] uppercase text-white/80">Bitmap Face Designer</h1>
           </div>
-          <button
-            onClick={reset}
-            className="rounded-xl border border-white/10 px-3 py-1.5 font-mono text-[11px] uppercase tracking-widest text-white/80 transition hover:bg-white/5"
-            aria-label="Reset parameters"
-          >
-            Reset
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={randomize}
+              className="rounded-xl border border-white/10 px-3 py-1.5 font-mono text-[11px] uppercase tracking-widest text-white/80 transition hover:bg-white/5"
+              aria-label="Randomize parameters"
+            >
+              Randomize
+            </button>
+            <button
+              onClick={reset}
+              className="rounded-xl border border-white/10 px-3 py-1.5 font-mono text-[11px] uppercase tracking-widest text-white/80 transition hover:bg-white/5"
+              aria-label="Reset parameters"
+            >
+              Reset
+            </button>
+          </div>
         </div>
       </header>
 
